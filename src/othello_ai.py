@@ -79,46 +79,43 @@ def evaluer_plateau_v2(Grille, joueur_bot):
 
 # --- ALGORITHME MINIMAX UNIVERSEL ---
 def algorithme_minimax(Grille, profondeur, alpha, beta, joueur_actuel, joueur_bot, version_ia):
+    """
+    TODO ÉTAPE 3 : Implémenter l'algorithme MinMax avec élagage Alpha-Bêta.
+    """
+    # 1. Condition d'arrêt (déjà fournie)
     if profondeur == 0:
         return evaluer_plateau_v1(Grille, joueur_bot) if version_ia == 1 else evaluer_plateau_v2(Grille, joueur_bot)
 
     cases_possibles = logic.get_cases_jouables(Grille, joueur_actuel)
     joueur_adverse = (joueur_actuel + 1) % 2
 
+    # 2. Gestion des fins de partie (déjà fournie)
     if len(cases_possibles) == 0:
         if len(logic.get_cases_jouables(Grille, joueur_adverse)) == 0:
-            # Fin de partie absolue
             blanc, noir = logic.score(Grille)
-            # Donne un score infini si victoire
-            score_final = noir - blanc if joueur_bot == 0 else blanc - noir
-            return score_final * 10000 
+            return (noir - blanc if joueur_bot == 0 else blanc - noir) * 10000 
         return algorithme_minimax(Grille, profondeur - 1, alpha, beta, joueur_adverse, joueur_bot, version_ia)
 
+    # 3. TOUR DU BOT (MAXIMISER)
     if joueur_actuel == joueur_bot:
         max_eval = float('-inf')
-        for (x, y) in cases_possibles:
-            grille_simulee = logic.initGrille()
-            logic.copy_grille(Grille, grille_simulee)
-            logic.renversement(grille_simulee, cases_possibles, x, y, joueur_actuel)
-            logic.coup(grille_simulee, x - 1, y - 1, joueur_actuel % 2)
-
-            eval_courante = algorithme_minimax(grille_simulee, profondeur - 1, alpha, beta, joueur_adverse, joueur_bot, version_ia)
-            max_eval = max(max_eval, eval_courante)
-            alpha = max(alpha, eval_courante)
-            if beta <= alpha: break
+        
+        # TODO 3.1 : Parcourir les coups possibles, simuler le coup sur une grille temporaire,
+        # appeler algorithme_minimax récursivement, et mettre à jour max_eval.
+        
+        # TODO 3.2 : Implémenter l'élagage Alpha-Bêta (mettre à jour alpha, et break si beta <= alpha).
+        
         return max_eval
+
+    # 4. TOUR DE L'ADVERSAIRE (MINIMISER)
     else:
         min_eval = float('inf')
-        for (x, y) in cases_possibles:
-            grille_simulee = logic.initGrille()
-            logic.copy_grille(Grille, grille_simulee)
-            logic.renversement(grille_simulee, cases_possibles, x, y, joueur_actuel)
-            logic.coup(grille_simulee, x - 1, y - 1, joueur_actuel % 2)
-
-            eval_courante = algorithme_minimax(grille_simulee, profondeur - 1, alpha, beta, joueur_adverse, joueur_bot, version_ia)
-            min_eval = min(min_eval, eval_courante)
-            beta = min(beta, eval_courante)
-            if beta <= alpha: break
+        
+        # TODO 3.3 : Simuler les coups de l'adversaire, appeler la récursivité,
+        # et mettre à jour min_eval.
+        
+        # TODO 3.4 : Implémenter l'élagage Alpha-Bêta pour le noeud Min.
+        
         return min_eval
 
 # --- FONCTION PRINCIPALE APPELÉE PAR LE JEU ---
