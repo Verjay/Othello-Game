@@ -39,200 +39,104 @@ def copy_grille(Grille1, Grille2):
 
 # --- VÉRIFICATIONS DIRECTIONNELLES ---
 def verifD(Grille, x, y, joueur, joueur2):
-    caseSurplus = None
-    if y != 0: caseSurplus = Grille[x][y - 1] == joueur2
-    y += 1
-    nextCase = Grille[x][y]
-    while y != 7 and nextCase == joueur2:
-        y += 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur:
-            return 1, 0
-    return 0, 0
+    """
+    TODO
+    """
 
 def verifG(Grille, x, y, joueur, joueur2):
-    caseSurplus = None
-    if y != 7: caseSurplus = Grille[x][y + 1] == joueur2
-    y = y - 1
-    nextCase = Grille[x][y]
-    while y != 0 and nextCase == joueur2:
-        y -= 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur:
-            return 1, 0
-    return 0, 0
+    """
+    TODO 
+    """
 
 def verifH(Grille, x, y, joueur, joueur2):
-    caseSurplus = None
-    if x != 7: caseSurplus = Grille[x + 1][y] == joueur2
-    x -= 1
-    nextCase = Grille[x][y]
-    while x != 0 and nextCase == joueur2:
-        x -= 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur:
-            return 1, 0
-    return 0, 0
+    """
+    TODO
+    """
 
 def verifB(Grille, x, y, joueur, joueur2):
-    caseSurplus = None
-    if x != 0: caseSurplus = Grille[x - 1][y] == joueur2
-    x += 1
-    nextCase = Grille[x][y]
-    while x != 7 and nextCase == joueur2:
-        x += 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur:
-            return 1, 0
-    return 0, 0
+    """
+    TODO
+    """
 
 def verifDH(Grille, x, y, joueur, joueur2):
-    caseSurplus = None
-    if x != 7 and y != 0: caseSurplus = Grille[x + 1][y - 1] == joueur2
-    x -= 1; y += 1
-    nextCase = Grille[x][y]
-    while y != 7 and x != 0 and nextCase == joueur2:
-        x -= 1; y += 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur:
-            return 1, 0
-    return 0, 0
+    """
+    TODO
+    """
 
 def verifGH(Grille, x, y, joueur, joueur2):
-    caseSurplus = None
-    if x != 7 and y != 7: caseSurplus = Grille[x + 1][y + 1] == joueur2
-    x -= 1; y -= 1
-    nextCase = Grille[x][y]
-    while y != 0 and x != 0 and nextCase == joueur2:
-        x -= 1; y -= 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur:
-            return 1, 0
-    return 0, 0
+    """
+    TODO
+    """
 
 def verifGB(Grille, x, y, joueur, joueur2):
-    caseSurplus = None
-    if x != 0 and y != 7: caseSurplus = Grille[x - 1][y + 1] == joueur2
-    x += 1; y -= 1
-    nextCase = Grille[x][y]
-    while y != 0 and x != 7 and nextCase == joueur2:
-        x += 1; y -= 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur:
-            return 1, 0
-    return 0, 0
+    """
+    TODO
+    """
 
 def verifDB(Grille, x, y, joueur, joueur2):
-    caseSurplus = None
-    if x != 0 and y != 0: caseSurplus = Grille[x - 1][y - 1] == joueur2
-    x += 1; y += 1
-    nextCase = Grille[x][y]
-    while y != 7 and x != 7 and nextCase == joueur2:
-        x += 1; y += 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur:
-            return 1, 0
-    return 0, 0
+    """
+    TODO
+    """
 
 # --- RENVERSEMENTS (Purifiés de Tkinter) ---
 def renverseG(Grille, x, y, joueur, joueur2):
-    y = y - 1
-    nextCase = Grille[x][y]
-    while y != 0 and nextCase == joueur2:
-        Grille[x][y] = joueur
-        y -= 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur: break
+    """
+    TODO
+    """
 
 def renverseD(Grille, x, y, joueur, joueur2):
-    y = y + 1
-    nextCase = Grille[x][y]
-    while y != 7 and nextCase == joueur2:
-        Grille[x][y] = joueur
-        y += 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur: break
+    """
+    TODO
+    """
 
 def renverseH(Grille, x, y, joueur, joueur2):
-    x -= 1
-    nextCase = Grille[x][y]
-    while x != 0 and nextCase == joueur2:
-        Grille[x][y] = joueur
-        x -= 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur: break
+    """
+    TODO
+    """
 
 def renverseB(Grille, x, y, joueur, joueur2):
-    x += 1
-    nextCase = Grille[x][y]
-    while x != 7 and nextCase == joueur2:
-        Grille[x][y] = joueur
-        x += 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur: break
+    """
+    TODO
+    """
 
 def renverseDH(Grille, x, y, joueur, joueur2):
-    y += 1; x -= 1
-    nextCase = Grille[x][y]
-    while y != 7 and x != 0 and nextCase == joueur2:
-        Grille[x][y] = joueur
-        y += 1; x -= 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur: break
+    """
+    TODO
+    """
 
 def renverseDB(Grille, x, y, joueur, joueur2):
-    y += 1; x += 1
-    nextCase = Grille[x][y]
-    while y != 7 and x != 7 and nextCase == joueur2:
-        Grille[x][y] = joueur
-        y += 1; x += 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur: break
+    """
+    TODO
+    """
 
 def renverseGH(Grille, x, y, joueur, joueur2):
-    y -= 1; x -= 1
-    nextCase = Grille[x][y]
-    while y != 0 and x != 0 and nextCase == joueur2:
-        Grille[x][y] = joueur
-        y -= 1; x -= 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur: break
+    """
+    TODO
+    """
 
 def renverseGB(Grille, x, y, joueur, joueur2):
-    y -= 1; x += 1
-    nextCase = Grille[x][y]
-    while y != 0 and x != 7 and nextCase == joueur2:
-        Grille[x][y] = joueur
-        y -= 1; x += 1
-        nextCase = Grille[x][y]
-        if nextCase == joueur: break
+    """
+    TODO
+    """
 
 def renversement(Grille, Cases_jouables, x, y, p):
-    (droite, gauche, haut, bas, dhaut, dbas, ghaut, gbas) = Cases_jouables.get((x, y))
-    if gauche: renverseG(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
-    if droite: renverseD(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
-    if haut: renverseH(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
-    if bas: renverseB(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
-    if dhaut: renverseDH(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
-    if dbas: renverseDB(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
-    if ghaut: renverseGH(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
-    if gbas: renverseGB(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
+    """
+    TODO ÉTAPE 1.1 : Coder la fonction de renversement.
+    À partir des directions fournies dans 'Cases_jouables', vous devez 
+    appeler les bonnes fonctions 'renverse...' (ex: renverseG, renverseD)
+    pour retourner les pions sur la Grille.
+    """
+    pass
 
 def get_cases_jouables(Grille, p):
-    # Purifiée de B.get() et des couleurs Orange
+    """
+    TODO ÉTAPE 1.2 : Trouver toutes les cases où le joueur 'p' peut jouer.
+    Parcourez toute la grille. Si une case est vide (None), utilisez les 
+    fonctions 'verif...' pour voir si un retournement est possible.
+    Retournez un dictionnaire avec les coordonnées en clé, et les directions en valeur.
+    """
     cases_j = dict()
-    for (x, y) in [(x + 1, y + 1) for x in range(8) for y in range(8)]:
-        if Grille[x - 1][y - 1] is None:
-            droite = gauche = haut = bas = dhaut = dbas = ghaut = gbas = 0
-            if y != 1: gauche, _ = verifG(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
-            if y != 8: droite, _ = verifD(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
-            if x != 1: haut, _ = verifH(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
-            if x != 8: bas, _ = verifB(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
-            if y != 8 and x != 1: dhaut, _ = verifDH(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
-            if y != 8 and x != 8: dbas, _ = verifDB(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
-            if y != 1 and x != 1: ghaut, _ = verifGH(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
-            if y != 1 and x != 8: gbas, _ = verifGB(Grille, x - 1, y - 1, p % 2, (p + 1) % 2)
-            
-            if droite + gauche + haut + bas + dhaut + dbas + ghaut + gbas != 0:
-                cases_j[(x, y)] = (droite, gauche, haut, bas, dhaut, dbas, ghaut, gbas)
+    
+    # VOTRE CODE ICI
+    
     return cases_j
