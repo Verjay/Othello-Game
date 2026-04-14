@@ -1,0 +1,3 @@
+[submodule "src/ml_bot"]
+	path = src/ml_bot
+	url = https://github.com/Verjay/Othello-Deep-Learning.git
