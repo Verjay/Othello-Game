@@ -74,23 +74,17 @@ def relancer_partie():
         fen.after(1000, jouer_tour_bot)
 
 def update_ui():
+    """
+    TODO ÉTAPE 2.1 : Mettre à jour les couleurs de l'interface.
+    Parcourez le dictionnaire 'Boutons'.
+    - Si Grille[i][j] == 0 -> fond du bouton en "Black"
+    - Si Grille[i][j] == 1 -> fond du bouton en "White"
+    - Si la case est dans 'Cases_jouables' -> fond en "Orange"
+    """
     global Boutons, Grille, Cases_jouables
-    for i in range(8):
-        for j in range(8):
-            case = Boutons[(i, j)]
-            if Grille[i][j] is None:
-                if (i + 1, j + 1) in Cases_jouables and not mode_bvb:
-                    case['background'] = "Orange"
-                else:
-                    case['background'] = "#00492a"
-            elif Grille[i][j] == 0:
-                case['background'] = "Black"
-            elif Grille[i][j] == 1:
-                case['background'] = "White"
-                
-    blanc, noir = logic.score(Grille)
-    score_blanc['text'] = "Score Blanc : " + str(blanc)
-    score_noir['text'] = "Score Noir : " + str(noir)
+    
+    # VOTRE CODE ICI
+    pass
 
 def fin_de_partie():
     global partie_en_cours, victoires_noir, victoires_blanc, matchs_joues
@@ -236,16 +230,13 @@ lbl_tournoi_blanc = tk.Label(fen, text="Victoires Blanc (IA 2) : 0", bg="black",
 lbl_tournoi_blanc.place(x=20, y=350)
 
 # --- GÉNÉRATION DE LA GRILLE ---
-lettre_coord = "ABCDEFGH"
-for i in range(8):
-    tk.Label(fen, text=lettre_coord[i], bg="black", fg="white", font=("Arial", 12)).place(x=402 + 77 * i, y=15)
-    tk.Label(fen, text=str(i + 1), bg="black", fg="white", font=("Arial", 12)).place(x=340, y=77 + 77 * i)
+# TODO ÉTAPE 2.2 : Créer la grille de boutons Tkinter.
+# Utilisez une double boucle for (8x8) pour créer 64 tk.Button.
+# Stockez chaque bouton dans le dictionnaire 'Boutons[(i, j)]'.
+# Utilisez .place() pour les positionner correctement à l'écran.
+# N'oubliez pas d'ajouter la commande 'command=partial(recupXY, i + 1, j + 1)' !
 
-for i in range(8):
-    for j in range(8):
-        case = tk.Button(fen, bd=10, width=7, height=3, command=partial(recupXY, i + 1, j + 1))
-        case.place(x=365 + 80 * j, y=40 + 80 * i)
-        Boutons[(i, j)] = case
+# VOTRE CODE ICI
 
 update_ui()
 
