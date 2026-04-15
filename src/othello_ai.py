@@ -1,6 +1,6 @@
 # othello_ai.py
 import random
-import src.othello_logic as logic
+import othello_logic as logic
 
 # --- IA 1 : MATRICE STATIQUE (Niveau Normal) ---
 POIDS = [
